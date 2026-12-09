@@ -3,8 +3,10 @@ Library    SeleniumLibrary    page_load_timeout=00:00:20    run_on_failure=NOTHI
 
 *** Test Cases ***
 Run LibreSpeed Test Repeatedly
-    WHILE    TRUE
-        Log To Console    \n========= Run time ${i} =========\n
+    ${count}=    Set Variable    ${0}
+    WHILE    True
+        ${count}=    Evaluate    ${count} + 1
+        Log To Console    \n========= Run time ${count} =========\n
         Close All Browsers
         TRY
             Open Browser    http://10.12.10.82    Chrome
