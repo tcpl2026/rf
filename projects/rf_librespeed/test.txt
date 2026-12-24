@@ -1,6 +1,10 @@
 *** Settings ***
 Library    SeleniumLibrary    page_load_timeout=00:00:20    run_on_failure=NOTHING
 
+# use local webdriver
+# windows: set SE_OFFLINE=true
+# linux: export SE_OFFLINE=true
+
 *** Test Cases ***
 Run LibreSpeed Test Repeatedly
     ${count}=    Set Variable    ${0}
